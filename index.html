@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electric Shimmer | Lies</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: '#120b1a',
+              surface: '#120b1a',
+              'surface-bright': '#33273f',
+              'surface-container-low': '#181021',
+              'surface-container': '#1e1628',
+              'surface-container-high': '#251b30',
+              'surface-container-highest': '#2c2137',
+              primary: '#ff7eeb',
+              'primary-dim': '#ff56ed',
+              secondary: '#00fbfb',
+              tertiary: '#fff650',
+              'on-surface': '#eee1f7',
+              'on-surface-variant': '#b3a7bc',
+              'outline-variant': '#4d4456',
+              'error-container': '#a70138',
+              'on-error-container': '#ffb2b9',
+            },
+            fontFamily: {
+              headline: ['Space Grotesk', 'sans-serif'],
+              body: ['Plus Jakarta Sans', 'sans-serif'],
+            },
+            borderRadius: { DEFAULT: '1rem', lg: '1.5rem', xl: '2rem', full: '9999px' },
+          },
+        },
+      }
+    </script>
+    <style>
+      .grain {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        opacity: 0.03;
+      }
+      .light-trail { background: linear-gradient(90deg, transparent, #00fbfb, transparent); height: 1px; }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body overflow-x-hidden">
+    <div class="fixed inset-0 grain pointer-events-none"></div>
+
+    <nav class="fixed top-0 z-50 w-full bg-[#2c2137]/60 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
+        <div class="font-headline text-xl font-black uppercase tracking-[0.28em] text-primary">Electric Shimmer</div>
+        <div class="hidden gap-8 text-sm font-bold tracking-widest text-on-surface/90 md:flex">
+          <a href="#music" class="hover:text-secondary">Music</a>
+          <a href="#tour" class="hover:text-secondary">Tour</a>
+          <a href="#about" class="hover:text-secondary">About</a>
+        </div>
+        <a href="#music" class="rounded-full bg-gradient-to-r from-primary to-primary-dim px-5 py-2 font-bold text-black shadow-[0_0_20px_rgba(255,126,235,0.35)]">Listen</a>
+      </div>
+    </nav>
+
+    <main class="pt-24">
+      <section class="relative min-h-screen overflow-hidden px-6 py-16 md:px-10">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,126,235,0.18),_transparent_36%),radial-gradient(circle_at_bottom_right,_rgba(0,251,251,0.12),_transparent_28%)]"></div>
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div class="relative z-10 max-w-3xl">
+            <span class="inline-flex rounded-full bg-tertiary px-4 py-1 text-xs font-bold uppercase tracking-[0.25em] text-black">New Band Site</span>
+            <h1 class="mt-6 font-headline text-6xl font-black leading-[0.92] tracking-tighter md:text-8xl">
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-tertiary">Lies</span>
+            </h1>
+            <p class="mt-6 max-w-2xl text-lg leading-relaxed text-on-surface-variant md:text-xl">
+              A dark, neon band site built for Cloudflare Pages. Music, tour dates, merch, and a future-ready audio section you can wire to SoundCloud or direct uploads.
+            </p>
+            <div class="mt-10 flex flex-wrap gap-4">
+              <a href="#music" class="rounded-full bg-gradient-to-r from-primary to-primary-dim px-8 py-4 font-black text-black">Stream Music</a>
+              <a href="#tour" class="rounded-full bg-surface-bright px-8 py-4 font-bold text-on-surface ring-1 ring-outline-variant/20">See Tour</a>
+            </div>
+          </div>
+
+          <div class="relative z-10 rounded-[2rem] bg-surface-container-high/90 p-6 shadow-[0_20px_50px_rgba(172,0,162,0.15)] ring-1 ring-white/5">
+            <div class="light-trail mb-6"></div>
+            <div class="grid gap-4">
+              <div class="rounded-2xl bg-surface-container p-5">
+                <p class="text-xs font-bold uppercase tracking-[0.3em] text-secondary">Now Playing</p>
+                <iframe
+                  class="mt-4 h-[160px] w-full rounded-xl"
+                  scrolling="no"
+                  allow="autoplay"
+                  src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/taylorswiftofficial/blank-space-taylors-version&color=%23ff7eeb&auto_play=false&hide_related=false&show_comments=false&show_user=true&show_reposts=false&show_teaser=true">
+                </iframe>
+                <p class="mt-3 text-sm text-on-surface-variant">Example SoundCloud embed on the side.</p>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl bg-surface-container-low p-5">
+                  <p class="text-xs uppercase tracking-[0.25em] text-tertiary">Free Hosting</p>
+                  <p class="mt-2 text-lg font-bold">Cloudflare Pages</p>
+                </div>
+                <div class="rounded-2xl bg-surface-container-low p-5">
+                  <p class="text-xs uppercase tracking-[0.25em] text-secondary">Audio</p>
+                  <p class="mt-2 text-lg font-bold">Embeds or direct files</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="music" class="px-6 py-20 md:px-10">
+        <div class="mx-auto max-w-7xl">
+          <div class="mb-10 flex items-end justify-between gap-6">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.35em] text-tertiary">Music</p>
+              <h2 class="mt-3 font-headline text-4xl font-black md:text-6xl">Pop placeholders</h2>
+            </div>
+            <p class="max-w-xl text-sm text-on-surface-variant md:text-base">These cards are ready for SoundCloud embeds. Drop in public track URLs and they become live players.</p>
+          </div>
+          <div class="grid gap-6 lg:grid-cols-3">
+            <article class="rounded-3xl bg-surface-container-high p-6 ring-1 ring-white/5">
+              <div class="h-40 rounded-2xl bg-[linear-gradient(135deg,rgba(255,126,235,0.45),rgba(0,251,251,0.25))] p-4">
+                <div class="flex h-full items-end justify-between">
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.3em] text-black/70">SoundCloud slot</p>
+                    <p class="mt-2 text-2xl font-black text-black">Pop Holder 01</p>
+                  </div>
+                  <span class="rounded-full bg-black/20 px-3 py-1 text-xs font-bold text-black">Ready</span>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">Replace with a real public track embed.</p>
+            </article>
+            <article class="rounded-3xl bg-surface-container-high p-6 ring-1 ring-white/5">
+              <div class="h-40 rounded-2xl bg-[linear-gradient(135deg,rgba(0,251,251,0.35),rgba(255,246,80,0.25))] p-4">
+                <div class="flex h-full items-end justify-between">
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.3em] text-black/70">SoundCloud slot</p>
+                    <p class="mt-2 text-2xl font-black text-black">Pop Holder 02</p>
+                  </div>
+                  <span class="rounded-full bg-black/20 px-3 py-1 text-xs font-bold text-black">Ready</span>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">Use one card per song or per EP.</p>
+            </article>
+            <article class="rounded-3xl bg-surface-container-high p-6 ring-1 ring-white/5">
+              <div class="h-40 rounded-2xl bg-[linear-gradient(135deg,rgba(255,246,80,0.34),rgba(255,126,235,0.28))] p-4">
+                <div class="flex h-full items-end justify-between">
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.3em] text-black/70">SoundCloud slot</p>
+                    <p class="mt-2 text-2xl font-black text-black">Pop Holder 03</p>
+                  </div>
+                  <span class="rounded-full bg-black/20 px-3 py-1 text-xs font-bold text-black">Ready</span>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-on-surface-variant">I can wire the embeds once you send track links.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="tour" class="px-6 py-20 md:px-10">
+        <div class="mx-auto max-w-7xl rounded-3xl bg-surface-container-low p-8 ring-1 ring-white/5 md:p-12">
+          <p class="text-xs font-bold uppercase tracking-[0.35em] text-secondary">Tour</p>
+          <h2 class="mt-3 font-headline text-4xl font-black md:text-6xl">Live dates</h2>
+          <div class="mt-8 space-y-4">
+            <div class="rounded-2xl bg-surface-container-high p-5 md:flex md:items-center md:justify-between">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-[0.2em] text-tertiary">Oct 14</p>
+                <p class="mt-1 text-xl font-bold">The O2 Arena — London</p>
+              </div>
+              <span class="mt-4 inline-flex rounded-full bg-secondary px-4 py-2 text-sm font-black text-black md:mt-0">Tickets</span>
+            </div>
+            <div class="rounded-2xl bg-surface-container-high p-5 md:flex md:items-center md:justify-between">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-[0.2em] text-tertiary">Oct 18</p>
+                <p class="mt-1 text-xl font-bold">Zenith — Paris</p>
+              </div>
+              <span class="mt-4 inline-flex rounded-full bg-outline-variant px-4 py-2 text-sm font-black text-on-surface md:mt-0">Soon</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="px-6 py-20 md:px-10">
+        <div class="mx-auto max-w-4xl text-center">
+          <h2 class="font-headline text-4xl font-black md:text-6xl">Ready for Cloudflare</h2>
+          <p class="mt-6 text-lg text-on-surface-variant">This is static, fast, and free-hosting friendly. Next step is adding a Git repo and deploying to Cloudflare Pages.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
