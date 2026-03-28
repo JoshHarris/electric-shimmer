@@ -4,11 +4,11 @@ Static band site starter based on the stitch design.
 
 ## Host for free
 
-Use Cloudflare Pages:
+Use GitHub Pages:
 1. Put this folder in a GitHub repo.
-2. Connect the repo in Cloudflare Pages.
-3. Build command: none
-4. Output directory: `/`
+2. In repo settings, open Pages.
+3. Source: deploy from branch.
+4. Branch: `main`, folder: `/ (root)`.
 
 ## Music
 
